@@ -1,0 +1,37 @@
+# Publishes the package to npm when a version tag (v1.0.1) is pushed on main. npm Trusted Publishing (OIDC): the rule
+# on npmjs.com names this repository and this workflow, so no token is stored; the repository is public, so npm also
+# records provenance. The first version (1.0.0) was published by hand, since a trusted publisher can only be added to a
+# package that exists.
+name: Publish to npm
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+jobs:
+  publish:
+    name: Publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Check the tag
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "the tag is not on main" >&2; exit 1; }
+          version=$(node -p "require('./package.json').version")
+          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "the tag $GITHUB_REF_NAME doesn't match package.json $version" >&2; exit 1; }
+      - run: npm test
+      - run: npm publish --access public --provenance --ignore-scripts

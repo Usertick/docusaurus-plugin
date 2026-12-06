@@ -1,0 +1,40 @@
+{
+  "name": "@usertick/docusaurus-plugin",
+  "version": "1.0.0",
+  "description": "Usertick for Docusaurus: shows your Usertick website surveys, such as \"Was this page helpful?\", on every page of your docs.",
+  "keywords": [
+    "docusaurus",
+    "docusaurus-plugin",
+    "usertick",
+    "survey",
+    "feedback",
+    "docs feedback"
+  ],
+  "homepage": "https://docs.usertick.com/installation",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Usertick/docusaurus-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Usertick/docusaurus-plugin/issues"
+  },
+  "license": "MIT",
+  "author": "Usertick Ltd",
+  "type": "module",
+  "exports": "./src/index.js",
+  "main": "./src/index.js",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "@docusaurus/core": "^3"
+  },
+  "scripts": {
+    "test": "node --test test/plugin.test.mjs"
+  }
+}
